@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "ScenarioReplayChart Launcher",
+  "version": "0.1.0",
+  "description": "Open a ticker in ScenarioReplayChart (local replay app). Not investment advice — study / replay only.",
+  "permissions": ["storage", "contextMenus", "activeTab"],
+  "host_permissions": [
+    "http://localhost/*",
+    "https://finance.yahoo.com/*",
+    "https://www.tradingview.com/*"
+  ],
+  "action": {
+    "default_title": "Open in ScenarioReplayChart",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://finance.yahoo.com/*",
+        "https://www.tradingview.com/*"
+      ],
+      "js": ["lib/symbol.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScenarioReplayChart</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ScenarioReplayChart</h1>
+      <p class="tag">Launcher · replay / study only</p>
+    </header>
+
+    <label for="symbol">Symbol</label>
+    <input id="symbol" type="text" maxlength="12" placeholder="e.g. SPY" autocomplete="off" />
+
+    <p id="hint" class="hint"></p>
+
+    <button id="open" type="button">Open replay</button>
+    <button id="options" type="button" class="secondary">Settings</button>
+
+    <p class="disclaimer">
+      Not investment advice. Opens your local app (default
+      <code>localhost:8501</code>). App must be running.
+    </p>
+
+    <script src="lib/symbol.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

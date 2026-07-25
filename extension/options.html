@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScenarioReplayChart Launcher — Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body {
+        width: auto;
+        max-width: 520px;
+        margin: 24px auto;
+        padding: 20px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        font: inherit;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Launcher settings</h1>
+      <p class="tag">
+        This extension only opens your ScenarioReplayChart app. It does not trade,
+        scrape paid sites, or give investment advice.
+      </p>
+    </header>
+
+    <div class="field">
+      <label for="baseUrl">App base URL</label>
+      <input id="baseUrl" type="url" placeholder="http://localhost:8501" />
+    </div>
+
+    <div class="field">
+      <label for="period">Default period</label>
+      <select id="period">
+        <option value="3mo">3mo</option>
+        <option value="6mo">6mo</option>
+        <option value="1y" selected>1y</option>
+        <option value="2y">2y</option>
+        <option value="5y">5y</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="event">Default event trigger</label>
+      <select id="event">
+        <option value="sma_cross">SMA cross</option>
+        <option value="breakout">N-day breakout</option>
+        <option value="volume_spike">Volume spike</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="horizon">Default horizon (days)</label>
+      <input id="horizon" type="number" min="5" max="60" value="20" />
+    </div>
+
+    <button id="save" type="button">Save</button>
+    <p id="status"></p>
+
+    <p class="disclaimer">
+      Deep link format:
+      <code>?symbol=SPY&amp;period=1y&amp;event=sma_cross&amp;horizon=20</code>
+    </p>
+
+    <script src="options.js"></script>
+  </body>
+</html>
