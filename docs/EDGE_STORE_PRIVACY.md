@@ -1,7 +1,14 @@
 # Edge Add-ons — Privacy form (paste-ready)
 
+**Do Edge only after Chrome Web Store package/listing is ready or submitted.**  
+Chrome-first checklist: [`docs/STORE_SUBMIT.md`](STORE_SUBMIT.md) §A then §B.
+
 Use these answers for the Microsoft Edge Add-ons **Privacy** step.  
-Adjust the privacy policy URL once you host `docs/PRIVACY_EXTENSION.md` publicly.
+Privacy policy URL (public):
+
+```text
+https://github.com/assetlabdigital-max/ScenarioReplayChart/blob/main/docs/PRIVACY_EXTENSION.md
+```
 
 ---
 

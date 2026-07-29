@@ -46,11 +46,18 @@ Browser opens at `http://localhost:8501`. Default demo symbol is **SPY**.
 ## Quick start (extension launcher)
 
 1. Keep the app running on `localhost:8501`
-2. Chrome / Edge → Extensions → Developer mode → **Load unpacked** → choose `extension/`
+2. **Install from Chrome Web Store (public):**  
+   https://chromewebstore.google.com/detail/fagmaakdcdjlkmpejbdmpadjobcancij  
+   Or local: Extensions → Developer mode → **Load unpacked** → choose `extension/`
 3. On a Yahoo quote or TradingView symbol page, click the icon → **Open replay**
 
-**Chrome Web Store upload zip:** [`dist/STORE_SUBMIT_THIS.zip`](dist/STORE_SUBMIT_THIS.zip)  
-Details: [`docs/EXTENSION.md`](docs/EXTENSION.md) · [`dist/README.md`](dist/README.md).
+| | |
+| --- | --- |
+| Chrome item ID | `fagmaakdcdjlkmpejbdmpadjobcancij` |
+| Version | 0.1.0 (Public) |
+| Upload ZIP (updates) | [`dist/STORE_SUBMIT_THIS.zip`](dist/STORE_SUBMIT_THIS.zip) |
+| Submit checklist | [`docs/STORE_SUBMIT.md`](docs/STORE_SUBMIT.md) |
+| Extension notes | [`docs/EXTENSION.md`](docs/EXTENSION.md) |
 
 ## What you get in the UI
 

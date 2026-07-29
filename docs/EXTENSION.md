@@ -9,7 +9,18 @@
 
 The extension does **not** clone TradingView, place trades, or claim forecasts. It only launches ScenarioReplayChart with `?symbol=…`.
 
-## Chrome Web Store upload zip (find this)
+## Published (Chrome Web Store)
+
+- **Live:** https://chromewebstore.google.com/detail/fagmaakdcdjlkmpejbdmpadjobcancij  
+- Item ID: `fagmaakdcdjlkmpejbdmpadjobcancij`  
+- Version: `0.1.0` · Visibility: Public  
+
+Edge Add-ons: check Partner Center (may still be In review / Published separately).
+
+## Chrome Web Store upload zip (updates)
+
+**Submit order for new versions:** Chrome first → Edge after.  
+Full checklist + paste text: [`docs/STORE_SUBMIT.md`](STORE_SUBMIT.md).
 
 ```text
 dist/STORE_SUBMIT_THIS.zip

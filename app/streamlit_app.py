@@ -155,15 +155,20 @@ def main() -> None:
     labels = [
         f"{e.date.date()} · {e.label} @ {e.price:.2f}" for e in usable
     ]
-    idx = st.slider(
-        "Event index (scrub to replay)",
-        min_value=0,
-        max_value=len(usable) - 1,
-        value=len(usable) - 1,
-        help="Move through detected events. Chart shows history up to that event, "
-        "scenario projections, and the realized path afterward.",
-    )
-    st.caption(f"Selected: **{labels[idx]}** · {len(usable)} events total")
+    # Streamlit slider requires min < max; single-event case cannot use 0..0.
+    if len(usable) == 1:
+        idx = 0
+        st.caption(f"Selected: **{labels[0]}** · 1 event total")
+    else:
+        idx = st.slider(
+            "Event index (scrub to replay)",
+            min_value=0,
+            max_value=len(usable) - 1,
+            value=len(usable) - 1,
+            help="Move through detected events. Chart shows history up to that event, "
+            "scenario projections, and the realized path afterward.",
+        )
+        st.caption(f"Selected: **{labels[idx]}** · {len(usable)} events total")
 
     event = usable[idx]
     params = ScenarioParams(

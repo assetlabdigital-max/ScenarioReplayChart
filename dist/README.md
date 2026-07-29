@@ -1,10 +1,12 @@
 # Store submission package
 
-**Upload this file to the Chrome Web Store:**
+**Upload this file for store updates** (Chrome already live; Edge Partner Center as needed):
 
 ```text
 dist/STORE_SUBMIT_THIS.zip
 ```
+
+Chrome listing: https://chromewebstore.google.com/detail/fagmaakdcdjlkmpejbdmpadjobcancij
 
 Same bytes, versioned name:
 

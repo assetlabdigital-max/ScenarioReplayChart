@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-07-25
 
-This privacy policy applies to the **ScenarioReplayChart Launcher** browser extension (Microsoft Edge / Chromium).
+This privacy policy applies to the **ScenarioReplayChart Launcher** browser extension (Chrome Web Store and Microsoft Edge Add-ons / Chromium).
 
 ## Summary
 
@@ -42,7 +42,7 @@ The extension does **not** load remote JavaScript or Wasm. All executable code s
 
 ## Contact
 
-For privacy questions about this extension, contact the publisher using the support email listed on the Edge Add-ons / store listing page.
+For privacy questions about this extension, contact the publisher using the support email listed on the Chrome Web Store or Edge Add-ons listing page.
 
 ## Changes
 
