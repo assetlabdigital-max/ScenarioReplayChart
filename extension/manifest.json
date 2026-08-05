@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ScenarioReplayChart Launcher",
-  "version": "0.1.0",
-  "description": "Open a ticker in ScenarioReplayChart (local replay app). Not investment advice — study / replay only.",
+  "version": "0.2.2",
+  "description": "Free launcher for ScenarioReplayChart (public demo or local app). Optional Pro. Study/replay only - not investment advice.",
   "permissions": ["storage", "contextMenus", "activeTab"],
   "host_permissions": [
     "http://localhost/*",

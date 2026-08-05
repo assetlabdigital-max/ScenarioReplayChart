@@ -15,6 +15,10 @@
       h1 {
         font-size: 20px;
       }
+      h2 {
+        font-size: 15px;
+        margin: 22px 0 8px;
+      }
       .field {
         margin-bottom: 14px;
       }
@@ -26,10 +30,14 @@
         background: #fff;
         font: inherit;
       }
-      #status {
+      #status,
+      #licenseStatus {
         margin-top: 10px;
         font-size: 12px;
         color: var(--accent);
+      }
+      #licenseStatus.err {
+        color: #b91c1c;
       }
     </style>
   </head>
@@ -37,14 +45,28 @@
     <header>
       <h1>Launcher settings</h1>
       <p class="tag">
-        This extension only opens your ScenarioReplayChart app. It does not trade,
-        scrape paid sites, or give investment advice.
+        Free listing · optional Pro via license key. Study / replay only — not
+        investment advice.
       </p>
+      <p id="planLine" class="plan-badge">Plan: Free</p>
     </header>
 
+    <h2>Pro license</h2>
+    <div class="field">
+      <label for="license">License key (SRC1-…)</label>
+      <input id="license" type="text" placeholder="SRC1-XXXXXXXX-XXXX" autocomplete="off" />
+    </div>
+    <button id="activate" type="button">Activate Pro</button>
+    <button id="clearLicense" type="button" class="secondary">Clear license</button>
+    <a id="buy" class="buy-link" href="#" hidden target="_blank" rel="noopener">Buy Pro</a>
+    <p id="licenseStatus"></p>
+
+    <h2>Defaults</h2>
     <div class="field">
       <label for="baseUrl">App base URL</label>
       <input id="baseUrl" type="url" placeholder="http://localhost:8501" />
+      <p class="hint" id="baseHint">Free: localhost OR official public demo. Pro: any https host.</p>
+      <button id="useDemo" type="button" class="secondary">Use public demo URL</button>
     </div>
 
     <div class="field">
@@ -72,14 +94,31 @@
       <input id="horizon" type="number" min="5" max="60" value="20" />
     </div>
 
-    <button id="save" type="button">Save</button>
+    <button id="save" type="button">Save defaults</button>
     <p id="status"></p>
 
+    <div id="presetWrap" hidden>
+      <h2>Named presets (Pro)</h2>
+      <div class="field">
+        <label for="presetName">Save current as</label>
+        <input id="presetName" type="text" maxlength="40" placeholder="e.g. Breakout 2y" />
+      </div>
+      <button id="savePreset" type="button" class="secondary">Save preset</button>
+      <div class="field">
+        <label for="presetPick">Load preset</label>
+        <select id="presetPick">
+          <option value="">—</option>
+        </select>
+      </div>
+    </div>
+
     <p class="disclaimer">
-      Deep link format:
+      Deep link:
       <code>?symbol=SPY&amp;period=1y&amp;event=sma_cross&amp;horizon=20</code>
+      · Pro also sends <code>license=</code> for local app unlock.
     </p>
 
+    <script src="lib/plan.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

@@ -1,7 +1,11 @@
 /** Context menu launcher → local ScenarioReplayChart app. */
 
+importScripts("lib/plan.js");
+
 const DEFAULTS = {
-  baseUrl: "http://localhost:8501",
+  // Public demo works for store reviewers without a local Streamlit process.
+  // Users can switch to http://localhost:8501 in Settings when running the full app.
+  baseUrl: "https://assetlabdigital-max.github.io/ScenarioReplayChart/demo/",
   period: "1y",
   event: "sma_cross",
   horizon: "20",
@@ -12,20 +16,36 @@ async function getSettings() {
   return { ...DEFAULTS, ...stored };
 }
 
-function buildReplayUrl(settings, symbol) {
-  const base = (settings.baseUrl || DEFAULTS.baseUrl).replace(/\/$/, "");
+async function buildReplayUrl(settings, symbol, licenseKey) {
+  const pro = await SRCPlan.srcIsPro();
+  let base = (settings.baseUrl || DEFAULTS.baseUrl).replace(/\/$/, "");
+  if (!SRCPlan.isAllowedBaseUrl(base, pro)) {
+    base = SRCPlan.PUBLIC_DEMO_BASE_URL || DEFAULTS.baseUrl;
+  }
   const u = new URL(base + "/");
   u.searchParams.set("symbol", symbol);
   u.searchParams.set("period", settings.period || DEFAULTS.period);
   u.searchParams.set("event", settings.event || DEFAULTS.event);
   u.searchParams.set("horizon", String(settings.horizon || DEFAULTS.horizon));
+  if (pro && licenseKey) {
+    u.searchParams.set("license", licenseKey);
+  }
   return u.toString();
 }
 
 async function openReplay(symbol) {
+  const gate = await SRCPlan.srcCanLaunch();
+  if (!gate.ok) {
+    return { ok: false, error: gate.error };
+  }
   const settings = await getSettings();
-  const url = buildReplayUrl(settings, symbol);
+  const data = await chrome.storage.local.get(SRC_PLAN.licenseStorageKey);
+  const licenseKey = data[SRC_PLAN.licenseStorageKey] || "";
+  const url = await buildReplayUrl(settings, symbol, licenseKey);
   await chrome.tabs.create({ url });
+  await SRCPlan.srcRecordLaunch();
+  await SRCPlan.srcPushHistory(symbol);
+  return { ok: true, url };
 }
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -60,7 +80,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       const res = await chrome.tabs.sendMessage(tab.id, { type: "GET_PAGE_SYMBOL" });
       if (res?.symbol) await openReplay(res.symbol);
     } catch (_) {
-      // content script may not be injected yet
       const fromUrl = detectUrlQuick(tab.url || "");
       if (fromUrl) await openReplay(fromUrl);
     }
@@ -69,11 +88,15 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === "OPEN_REPLAY" && msg.symbol) {
-    openReplay(String(msg.symbol).toUpperCase()).then(() => sendResponse({ ok: true }));
+    openReplay(String(msg.symbol).toUpperCase()).then((r) => sendResponse(r));
     return true;
   }
   if (msg?.type === "GET_SETTINGS") {
     getSettings().then((s) => sendResponse(s));
+    return true;
+  }
+  if (msg?.type === "GET_PLAN") {
+    SRCPlan.srcGetPlan().then((p) => sendResponse(p));
     return true;
   }
   return false;
